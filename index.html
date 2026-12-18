@@ -18,7 +18,7 @@
           <li><a href="index.html" class="active">Accueil</a></li>
           <li><a href="club.html">Le club</a></li>
           <li><a href="concours.html">Concours</a></li>
-          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="galerie.html">Photos</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -27,35 +27,61 @@
 
   <section class="hero">
     <img src="assets/img/hero-pas-de-tir.jpg" alt="Pas de tir des Archers de Châteaurenard">
+    <div class="container hero-content">
+      <h1>Les Archers de Châteaurenard</h1>
+      <p>Tir à l'arc loisir et compétition — retrouvez nos actualités, mandats, résultats et photos du club.</p>
+      <a href="concours.html" class="btn btn-primary">Concours &amp; Inscriptions</a>
+      <a href="club.html#horaires" class="btn btn-secondary">Horaires &amp; Lieux</a>
+    </div>
   </section>
 
   <main class="container">
-    <h1 class="page-title">Bienvenue chez Les Archers de Châteaurenard</h1>
-    <p class="lead">
-      Club de tir à l'arc ouvert aux débutants comme aux compétiteurs, en loisir comme en compétition.
-    </p>
-    <p>
-      <a href="concours.html" class="btn btn-primary">Voir les concours &amp; inscriptions</a>
-      <a href="club.html" class="btn btn-secondary">Découvrir le club</a>
-    </p>
-
     <div class="grid">
-      <article class="card">
-        <h3>Horaires &amp; Lieux</h3>
-        <p>Retrouvez nos créneaux en salle et en extérieur (Stade des Beaumes) ainsi que les séances encadrées.</p>
-        <p><a href="club.html">Consulter les horaires →</a></p>
-      </article>
-      <article class="card">
-        <h3>Concours &amp; Départs</h3>
-        <p>Consultez les mandats et inscrivez-vous sur le départ de votre choix. Le paiement s'effectue sur place.</p>
-        <p><a href="concours.html">Accéder aux inscriptions →</a></p>
-      </article>
-      <article class="card">
-        <h3>Galerie photo</h3>
-        <p>Les derniers moments du club partagés par nos bénévoles : concours, entraînements et vie associative.</p>
-        <p><a href="galerie.html">Voir les photos →</a></p>
-      </article>
+      <section class="card" aria-labelledby="news-title">
+        <h2 id="news-title">Dernières news</h2>
+        <p><strong>Rénovation du mur de tir :</strong> merci aux bénévoles mobilisés pour remettre les cibles en état.</p>
+        <p><strong>Saison en cours :</strong> pensez à vérifier les créneaux salle / extérieur et les dates de concours.</p>
+        <p><a href="club.html">Tout savoir sur le club →</a></p>
+      </section>
+
+      <section class="card" aria-labelledby="resultats-title">
+        <h2 id="resultats-title">Derniers résultats</h2>
+        <table>
+          <tbody>
+            <tr>
+              <td>17/05/26</td>
+              <td>Résultat Salon-de-Provence</td>
+            </tr>
+            <tr>
+              <td>26/04/26</td>
+              <td>Résultat TAE Marignane</td>
+            </tr>
+            <tr>
+              <td>25/04/26</td>
+              <td>Résultat Robion</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><a href="concours.html#resultats">Tous les résultats &amp; mandats →</a></p>
+      </section>
     </div>
+
+    <h2>Dernières photos</h2>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <img src="assets/img/galerie-salle.jpg" alt="Concours en salle">
+        <figcaption>Concours en salle</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="assets/img/galerie-exterieur.jpg" alt="Pas de tir extérieur">
+        <figcaption>Entraînements extérieurs</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="assets/img/galerie-benevoles.jpg" alt="Vie du club et bénévoles">
+        <figcaption>Vie du club &amp; bénévoles</figcaption>
+      </figure>
+    </div>
+    <p><a href="galerie.html" class="btn btn-secondary">+ de photos</a></p>
   </main>
 
   <footer>
