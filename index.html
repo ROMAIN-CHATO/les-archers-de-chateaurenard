@@ -4,18 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil — Les Archers de Châteaurenard</title>
-  <!-- Feuille de style principale (couleurs, logo rond, menus déroulants, portail) -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- ====================================================================
-       EN-TÊTE : Logo rond + nom du club (mis en orange/majuscules en CSS)
-       + barre de navigation avec menus déroulants à compléter.
-       ==================================================================== -->
   <header>
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <!-- Vérifiez que le fichier assets/img/logo-club.png existe bien sur GitHub -->
         <img src="assets/img/logo-club.png" alt="Logo Les Archers de Châteaurenard">
         <span>Les Archers de Châteaurenard</span>
       </a>
@@ -24,18 +18,15 @@
         <ul>
           <li><a href="index.html" class="active">Accueil</a></li>
 
-          <!-- Menu déroulant : Le club -->
           <li class="has-dropdown">
             <a href="club.html">Le club ▾</a>
             <ul class="dropdown-menu">
               <li><a href="club.html#dirigeants">Les dirigeants</a></li>
               <li><a href="club.html#horaires">Horaires et lieux</a></li>
               <li><a href="club.html#adhesions">Adhésions</a></li>
-              <!-- Ajoutez ici d'autres sous-liens si besoin -->
             </ul>
           </li>
 
-          <!-- Menu déroulant : Concours -->
           <li class="has-dropdown">
             <a href="concours.html">Concours ▾</a>
             <ul class="dropdown-menu">
@@ -45,7 +36,6 @@
             </ul>
           </li>
 
-          <!-- Menu déroulant : Photos -->
           <li class="has-dropdown">
             <a href="galerie.html">Photos ▾</a>
             <ul class="dropdown-menu">
@@ -55,7 +45,6 @@
             </ul>
           </li>
 
-          <!-- Menu déroulant : Contact -->
           <li class="has-dropdown">
             <a href="contact.html">Contact ▾</a>
             <ul class="dropdown-menu">
@@ -68,25 +57,17 @@
     </div>
   </header>
 
-  <!-- ====================================================================
-       BANDEAU D'ACCUEIL (HERO) : Photo de fond + titre + accroche.
-       Les boutons sous le texte ont été retirés selon votre demande.
-       ==================================================================== -->
   <section class="hero">
-    <!-- Vérifiez que assets/img/hero-pas-de-tir.jpg est présent dans assets/img/ -->
     <img src="assets/img/hero-pas-de-tir.jpg" alt="Pas de tir des Archers de Châteaurenard">
     <div class="container hero-content">
-      <h1>LES ARCHERS DE CHATEAURENARD</h1>
+      <h1>Les Archers de Châteaurenard</h1>
       <p>Tir à l'arc loisir et compétition — actualités, mandats, résultats et photos du club.</p>
     </div>
   </section>
 
-  <!-- ====================================================================
-       CONTENU PRINCIPAL EN PORTAIL (2 colonnes sur PC, 1 colonne sur mobile)
-       ==================================================================== -->
   <main class="container">
     <div class="portal-layout">
-      <!-- Colonne gauche : actualités et aperçu photo -->
+      <!-- Colonne gauche : uniquement les news -->
       <div class="portal-main">
         <section class="box">
           <div class="box-header">
@@ -94,7 +75,6 @@
             <a href="club.html">Le club</a>
           </div>
           <div class="box-body">
-            <!-- Dupliquez un bloc <article class="news-item"> pour ajouter une news -->
             <article class="news-item">
               <img src="assets/img/galerie-benevoles.jpg" alt="Rénovation du mur de tir">
               <div>
@@ -114,32 +94,9 @@
             </article>
           </div>
         </section>
-
-        <section class="box">
-          <div class="box-header">
-            <span>Dernières photos</span>
-            <a href="galerie.html">+ de photos</a>
-          </div>
-          <div class="box-body">
-            <div class="gallery-grid">
-              <figure class="gallery-item">
-                <img src="assets/img/galerie-salle.jpg" alt="Concours en salle">
-                <figcaption>Salle</figcaption>
-              </figure>
-              <figure class="gallery-item">
-                <img src="assets/img/galerie-exterieur.jpg" alt="Pas de tir extérieur">
-                <figcaption>Extérieur</figcaption>
-              </figure>
-              <figure class="gallery-item">
-                <img src="assets/img/galerie-benevoles.jpg" alt="Bénévoles">
-                <figcaption>Bénévoles</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
       </div>
 
-      <!-- Colonne droite : horaires rapides et derniers résultats -->
+      <!-- Colonne droite : uniquement les horaires -->
       <aside class="portal-side">
         <section class="box">
           <div class="box-header">
@@ -151,27 +108,10 @@
             <p><a href="club.html#horaires">Détails des créneaux →</a></p>
           </div>
         </section>
-
-        <section class="box">
-          <div class="box-header">
-            <span>Derniers résultats</span>
-            <a href="concours.html#resultats">+ de résultats</a>
-          </div>
-          <div class="box-body">
-            <ul class="result-list">
-              <li><span class="result-date">17/05/26</span><span>Salon-de-Provence</span></li>
-              <li><span class="result-date">26/04/26</span><span>TAE Marignane</span></li>
-              <li><span class="result-date">25/04/26</span><span>Robion</span></li>
-            </ul>
-          </div>
-        </section>
       </aside>
     </div>
   </main>
 
-  <!-- ====================================================================
-       PIED DE PAGE : l'année est remplie automatiquement par main.js
-       ==================================================================== -->
   <footer>
     <div class="container footer-inner">
       <p>© <span id="year"></span> Les Archers de Châteaurenard — Tous droits réservés.</p>
@@ -179,7 +119,6 @@
     </div>
   </footer>
 
-  <!-- Chargé en fin de page pour que le HTML existe déjà -->
   <script src="assets/js/main.js"></script>
 </body>
 </html>
