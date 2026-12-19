@@ -68,13 +68,24 @@ header {
   letter-spacing: 0.01em;
 }
 
+/* Logo plus grand et bien rempli */
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: #fff;
   padding: 2px;
   border: 2px solid var(--orange);
+  object-fit: cover;
+}
+
+/* Nom du club en orange et majuscules */
+.brand span {
+  color: var(--orange-bright);
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
 }
 
 nav ul {
