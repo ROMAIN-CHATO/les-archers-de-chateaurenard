@@ -1,22 +1,27 @@
+/* ==========================================================================
+   1. VARIABLES DE COULEURS ET DE BASE
+   Modifient la palette globale (bleu marine / orange), les arrondis et ombres.
+   ========================================================================== */
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
+  --bg: #f4f6f9;                      /* Fond général de la page */
+  --surface: #ffffff;                 /* Fond des cartes et blocs */
+  --ink: #0f172a;                     /* Couleur principale du texte */
+  --muted: #475569;                   /* Texte secondaire (dates, légendes) */
 
-  --navy: #0b192c;
-  --navy-2: #152b47;
-  --orange: #f97316;
-  --orange-bright: #fb923c;
-  --orange-dark: #c2410c;
-  --orange-soft: rgba(249, 115, 22, 0.12);
+  --navy: #0b192c;                    /* Bleu marine foncé (header, footer, titres de blocs) */
+  --navy-2: #152b47;                  /* Bleu marine secondaire (dégradé du header) */
+  --orange: #f97316;                  /* Orange sportif principal */
+  --orange-bright: #fb923c;           /* Orange clair (nom du club, liens sur fond sombre) */
+  --orange-dark: #c2410c;             /* Orange foncé (liens et badges sur fond clair) */
+  --orange-soft: rgba(249, 115, 22, 0.12); /* Fond orangé léger pour les encadrés d'alerte */
 
-  --border: #dbe2ea;
-  --radius: 12px;
+  --border: #dbe2ea;                  /* Bordure fine des cartes et boîtes */
+  --radius: 12px;                     /* Arrondi standard des cartes */
   --shadow: 0 12px 28px rgba(11, 25, 44, 0.08);
   --shadow-hover: 0 18px 36px rgba(11, 25, 44, 0.14);
 }
 
+/* Réinitialisation simple des marges pour éviter les écarts entre navigateurs */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -24,7 +29,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth;            /* Défilement fluide vers les ancres (#horaires, etc.) */
 }
 
 body {
@@ -34,14 +39,19 @@ body {
   line-height: 1.65;
 }
 
+/* Largeur maximale centrée du contenu */
 .container {
   width: min(1140px, 92%);
   margin: 0 auto;
 }
 
-/* En-tete sportif */
+/* ==========================================================================
+   2. EN-TÊTE, LOGO ET MENUS DÉROULANTS
+   Gère la barre du haut, la taille du logo rond, le nom en orange/majuscules
+   et les sous-menus au survol (PC) ou au clic (mobile via main.js).
+   ========================================================================== */
 header {
-  position: sticky;
+  position: sticky;                   /* Reste visible en haut quand on fait défiler */
   top: 0;
   z-index: 60;
   background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
@@ -55,20 +65,17 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 0;
+  padding: 0.75rem 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: #fff;
+  gap: 0.85rem;
   text-decoration: none;
-  font-weight: 800;
-  letter-spacing: 0.01em;
 }
 
-/* Logo plus grand et bien rempli */
+/* Logo rond agrandi et bien rempli (remplace l'ancien 44px) */
 .brand img {
   width: 60px;
   height: 60px;
@@ -76,10 +83,11 @@ header {
   background: #fff;
   padding: 2px;
   border: 2px solid var(--orange);
-  object-fit: cover;
+  object-fit: cover;                  /* Remplit le cercle sans déformer l'image */
+  display: block;
 }
 
-/* Nom du club en orange et majuscules */
+/* Nom du club en orange et en majuscules */
 .brand span {
   color: var(--orange-bright);
   text-transform: uppercase;
@@ -92,7 +100,12 @@ nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
+}
+
+nav li {
+  position: relative;                 /* Sert de repère pour positionner le menu déroulant */
 }
 
 nav a {
@@ -114,10 +127,54 @@ nav a.active {
   color: var(--navy);
 }
 
-/* Hero plein impact */
+/* Boîte du menu déroulant */
+.dropdown-menu {
+  display: none;                      /* Caché tant qu'on n'ouvre pas le menu */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 225px;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 0.45rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+  z-index: 120;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+/* Ouverture au survol (souris), au clavier ou au clic mobile (.open) */
+nav li:hover > .dropdown-menu,
+nav li:focus-within > .dropdown-menu,
+nav li.open > .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  display: block;
+  text-transform: none;               /* Garde la casse normale dans les sous-liens */
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: #f1f5f9;
+}
+
+.dropdown-menu a:hover {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   3. BANDEAU D'ACCUEIL (HERO)
+   Grande photo de fond + titre et phrase d'accroche (sans boutons en dessous).
+   ========================================================================== */
 .hero {
   position: relative;
-  min-height: 390px;
+  min-height: 360px;
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -125,6 +182,7 @@ nav a.active {
   border-bottom: 4px solid var(--orange);
 }
 
+/* Voile sombre dégradé pour garder le texte lisible sur la photo */
 .hero::after {
   content: "";
   position: absolute;
@@ -143,7 +201,6 @@ nav a.active {
   inset: 0;
   width: 100%;
   height: 100%;
-  max-height: none;
   object-fit: cover;
   opacity: 0.65;
 }
@@ -169,10 +226,11 @@ nav a.active {
 .hero .lead {
   color: #e2e8f0;
   font-size: 1.1rem;
-  margin-bottom: 1.5rem;
 }
 
-/* Boutons */
+/* ==========================================================================
+   4. BOUTONS (utilisés sur les pages secondaires si besoin)
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -213,7 +271,9 @@ nav a.active {
   background: rgba(249, 115, 22, 0.18);
 }
 
-/* Contenu principal */
+/* ==========================================================================
+   5. CONTENU PRINCIPAL, TITRES ET CARTES
+   ========================================================================== */
 main {
   padding: 2.6rem 0;
 }
@@ -228,6 +288,7 @@ main {
   padding-bottom: 0.35rem;
 }
 
+/* Petit trait orange sous les titres de page */
 .page-title::after {
   content: "";
   display: block;
@@ -252,7 +313,6 @@ h2 {
   max-width: 760px;
 }
 
-/* Grille & cartes */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -292,7 +352,6 @@ h2 {
   text-decoration: underline;
 }
 
-/* Encadres d'alerte */
 .alert {
   background: var(--orange-soft);
   border: 1px solid rgba(249, 115, 22, 0.35);
@@ -303,7 +362,9 @@ h2 {
   color: var(--ink);
 }
 
-/* Tableaux */
+/* ==========================================================================
+   6. TABLEAUX ET BADGES (Concours, départs, résultats)
+   ========================================================================== */
 .table-wrap {
   overflow-x: auto;
   border-radius: var(--radius);
@@ -338,7 +399,6 @@ tbody tr:hover {
   background: #fff7ed;
 }
 
-/* Badges */
 .badge {
   display: inline-block;
   padding: 0.28rem 0.7rem;
@@ -360,7 +420,9 @@ tbody tr:hover {
   color: #991b1b;
 }
 
-/* Galerie */
+/* ==========================================================================
+   7. GALERIE PHOTOS
+   ========================================================================== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -396,7 +458,10 @@ tbody tr:hover {
   border-top: 2px solid var(--orange);
 }
 
-/* Grille portail type Sports Régions */
+/* ==========================================================================
+   8. MISE EN PAGE PORTAIL (type Sports Régions)
+   Colonne principale (news, photos) + colonne latérale (horaires, résultats).
+   ========================================================================== */
 .portal-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -496,7 +561,9 @@ tbody tr:hover {
   white-space: nowrap;
 }
 
-/* Pied de page */
+/* ==========================================================================
+   9. PIED DE PAGE
+   ========================================================================== */
 footer {
   background: var(--navy);
   color: #cbd5e1;
@@ -523,6 +590,10 @@ footer a:hover {
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   10. ADAPTATION MOBILE / TABLETTE
+   Passe la grille portail sur une seule colonne et ajuste les sous-menus.
+   ========================================================================== */
 @media (max-width: 900px) {
   .portal-layout {
     grid-template-columns: 1fr;
@@ -530,5 +601,12 @@ footer a:hover {
 
   .news-item {
     grid-template-columns: 1fr;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 0.25rem;
+  }
   }
 }
