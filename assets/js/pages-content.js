@@ -78,7 +78,21 @@
       const h1=main.querySelector("h1");if(h1)h1.textContent=page.title||h1.textContent;
       const lead=main.querySelector(".lead");if(lead)lead.textContent=page.lead||lead.textContent;
       if(page.mode==="intro")return;
-      if(page.mode==="home"){const hero=document.querySelector(".hero");if(hero){const eyebrow=hero.querySelector(".eyebrow"),title=hero.querySelector("h1"),intro=hero.querySelector("p");if(eyebrow&&page.eyebrow)eyebrow.textContent=page.eyebrow;if(title&&page.title)title.textContent=page.title;if(intro&&page.lead)intro.textContent=page.lead;}return;}
+      if(page.mode==="home"){
+        const hero=document.querySelector(".hero");
+        if(hero){const eyebrow=hero.querySelector(".eyebrow"),title=hero.querySelector("h1"),intro=hero.querySelector("p");if(eyebrow&&page.eyebrow)eyebrow.textContent=page.eyebrow;if(title&&page.title)title.textContent=page.title;if(intro&&page.lead)intro.textContent=page.lead;}
+        const sections=page.sections||[];
+        const cards=sections.find(s=>s.type==="cards");
+        const oldGrid=document.querySelector(".portal > div > .grid");
+        if(cards&&oldGrid){const holder=el("div");renderSection(holder,cards);if(holder.firstElementChild)oldGrid.replaceWith(holder.firstElementChild);}
+        const info=sections.find(s=>s.type==="homeinfo");
+        const aside=document.querySelector(".portal > aside");
+        if(info&&aside){const head=aside.querySelector(".section-head"),body=aside.querySelector(".section-body");if(head)head.textContent=info.heading||"Infos pratiques";if(body){body.replaceChildren();if(info.body)body.appendChild(markdown(info.body));if(info.label&&info.url)body.appendChild(link(info.label,info.url));}}
+        const notice=sections.find(s=>s.type==="notice");
+        const oldNotice=aside&&aside.querySelector(".notice");
+        if(notice&&oldNotice){oldNotice.replaceChildren();oldNotice.appendChild(markdown(notice.body));}
+        return;
+      }
       main.replaceChildren();
       main.appendChild(el("h1","page-title",page.title||""));
       if(page.lead)main.appendChild(el("p","lead",page.lead));
