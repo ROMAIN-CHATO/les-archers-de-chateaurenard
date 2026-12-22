@@ -154,7 +154,10 @@ content:
       - name: resultats
         label: Résultats
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Concours
@@ -231,7 +234,10 @@ content:
           - name: children
             label: Sous-menus
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
             fields:
               - name: label
                 label: Nom affiché
@@ -270,7 +276,7 @@ content:
           - name: mode
             label: Mode
             type: string
-            description: "Laisser vide pour modifier toute la page ; utiliser intro pour ne modifier que le titre et l’introduction."
+            description: "home = bandeau d’accueil ; intro = titre et introduction seulement ; laisser vide pour modifier toute la page."
           - name: sections
             label: Sections de la page
             type: object
