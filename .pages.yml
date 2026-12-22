@@ -44,7 +44,10 @@ content:
       - name: evenements
         label: Événements
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Titre
@@ -65,7 +68,10 @@ content:
       - name: concours
         label: Concours
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nom}"
         fields:
           - name: nom
             label: Nom du concours
@@ -86,7 +92,10 @@ content:
       - name: mandats
         label: Mandats
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Titre du concours
@@ -117,7 +126,10 @@ content:
       - name: departs
         label: Listes de départ
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Concours
@@ -203,7 +215,10 @@ content:
       - name: items
         label: Rubriques du menu
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
         fields:
           - name: label
             label: Nom affiché
@@ -245,6 +260,9 @@ content:
             required: true
           - name: title
             label: Titre de la page
+            type: string
+          - name: eyebrow
+            label: Petit texte au-dessus du titre (accueil)
             type: string
           - name: lead
             label: Texte d’introduction
