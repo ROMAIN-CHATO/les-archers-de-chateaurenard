@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "label": "Accueil",
+      "url": "index.html",
+      "children": []
+    },
+    {
+      "label": "Le club",
+      "url": "club.html",
+      "children": [
+        {
+          "label": "Présentation",
+          "url": "club.html"
+        },
+        {
+          "label": "Les dirigeants",
+          "url": "dirigeants.html"
+        },
+        {
+          "label": "Horaires et lieux",
+          "url": "horaires.html"
+        },
+        {
+          "label": "Adhésions",
+          "url": "adhesions.html"
+        }
+      ]
+    },
+    {
+      "label": "Concours",
+      "url": "concours.html",
+      "children": [
+        {
+          "label": "Nos concours",
+          "url": "concours.html"
+        },
+        {
+          "label": "Mandats",
+          "url": "mandats.html"
+        },
+        {
+          "label": "Départs",
+          "url": "departs.html"
+        },
+        {
+          "label": "Inscriptions",
+          "url": "inscriptions.html"
+        },
+        {
+          "label": "Résultats",
+          "url": "resultats.html"
+        }
+      ]
+    },
+    {
+      "label": "Photos",
+      "url": "galerie.html",
+      "children": [
+        {
+          "label": "Galerie",
+          "url": "galerie.html"
+        },
+        {
+          "label": "En salle",
+          "url": "photos-salle.html"
+        },
+        {
+          "label": "En extérieur",
+          "url": "photos-exterieur.html"
+        }
+      ]
+    },
+    {
+      "label": "Contact",
+      "url": "contact.html",
+      "children": []
+    }
+  ]
+}
