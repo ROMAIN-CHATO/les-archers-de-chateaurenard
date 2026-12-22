@@ -550,3 +550,7 @@ footer a {
     flex-direction: column;
   }
 }
+
+/* Contenu enrichi depuis Pages CMS */
+.cms-text ul, .cms-text ol { padding-left: 1.4rem; }
+.cms-text img { max-width: 100%; height: auto; }

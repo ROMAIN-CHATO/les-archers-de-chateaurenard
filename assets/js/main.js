@@ -18,12 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", (event) => {
       if (window.matchMedia("(max-width: 900px)").matches) {
         const parent = link.parentElement;
-        const open = parent.classList.toggle("open");
-        link.setAttribute("aria-expanded", String(open));
-        // Le premier toucher ouvre le sous-menu ; le lien parent reste accessible ensuite.
-        if (!link.dataset.visited || !open) {
+        // Premier toucher : ouvrir le sous-menu. Second toucher : suivre le lien.
+        if (!parent.classList.contains("open")) {
           event.preventDefault();
-          link.dataset.visited = open ? "yes" : "";
+          parent.classList.add("open");
+          link.setAttribute("aria-expanded", "true");
         }
       }
     });

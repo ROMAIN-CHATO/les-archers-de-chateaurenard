@@ -44,7 +44,10 @@ content:
       - name: evenements
         label: Événements
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Titre
@@ -65,7 +68,10 @@ content:
       - name: concours
         label: Concours
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nom}"
         fields:
           - name: nom
             label: Nom du concours
@@ -86,7 +92,10 @@ content:
       - name: mandats
         label: Mandats
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Titre du concours
@@ -117,7 +126,10 @@ content:
       - name: departs
         label: Listes de départ
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Concours
@@ -142,7 +154,10 @@ content:
       - name: resultats
         label: Résultats
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Concours
@@ -174,7 +189,7 @@ content:
         label: Couleur de fond
         type: string
       - name: brandSize
-        label: Taille du nom du club
+        label: Taille du logo
         type: number
       - name: menuSize
         label: Taille du menu
@@ -203,7 +218,10 @@ content:
       - name: items
         label: Rubriques du menu
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
         fields:
           - name: label
             label: Nom affiché
@@ -216,7 +234,10 @@ content:
           - name: children
             label: Sous-menus
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
             fields:
               - name: label
                 label: Nom affiché
@@ -224,3 +245,126 @@ content:
               - name: url
                 label: Lien
                 type: string
+
+  - name: pages
+    label: Pages du site
+    type: file
+    path: content/pages.json
+    format: json
+    fields:
+      - name: pages
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: slug
+            label: Fichier de la page (ne pas modifier)
+            type: string
+            required: true
+          - name: title
+            label: Titre de la page
+            type: string
+          - name: eyebrow
+            label: Petit texte au-dessus du titre (accueil)
+            type: string
+          - name: lead
+            label: Texte d’introduction
+            type: text
+          - name: mode
+            label: Mode de la page (ne pas modifier)
+            type: string
+            description: "home = bandeau d’accueil ; intro = titre et introduction seulement ; laisser vide pour modifier toute la page."
+          - name: sections
+            label: Sections de la page
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{type} — {heading}"
+            fields:
+              - name: type
+                label: Type de section (cards, text, notice, table, gallery, button, homeinfo)
+                type: string
+              - name: heading
+                label: Titre de section
+                type: string
+              - name: body
+                label: Texte
+                type: rich-text
+                options:
+                  media: images
+              - name: anchor
+                label: Ancre (facultatif)
+                type: string
+              - name: label
+                label: Texte du bouton
+                type: string
+              - name: url
+                label: Lien du bouton
+                type: string
+              - name: col1_label
+                label: Titre colonne 1
+                type: string
+              - name: col2_label
+                label: Titre colonne 2
+                type: string
+              - name: cards
+                label: Cartes
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Titre
+                    type: string
+                  - name: text
+                    label: Texte
+                    type: rich-text
+                    options:
+                      media: images
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: images
+                  - name: link_label
+                    label: Texte du lien
+                    type: string
+                  - name: link_url
+                    label: Adresse du lien
+                    type: string
+              - name: rows
+                label: Lignes du tableau
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{col1}"
+                fields:
+                  - name: col1
+                    label: Colonne 1
+                    type: string
+                  - name: col2
+                    label: Colonne 2
+                    type: string
+              - name: photos
+                label: Photos de la galerie
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{caption}"
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: images
+                  - name: caption
+                    label: Légende
+                    type: string

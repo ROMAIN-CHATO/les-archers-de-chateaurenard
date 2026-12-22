@@ -1,0 +1,298 @@
+{
+  "pages": [
+    {
+      "slug": "index.html",
+      "title": "Les Archers de Châteaurenard",
+      "eyebrow": "Club de tir à l’arc",
+      "lead": "Tir à l’arc loisir et compétition : retrouvez la vie du club, les concours, les résultats et les photos.",
+      "mode": "home",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Concours",
+              "text": "Consultez les mandats et les informations sur les compétitions organisées par le club.",
+              "link_label": "Découvrir les concours",
+              "link_url": "concours.html"
+            },
+            {
+              "title": "Rejoindre le club",
+              "text": "Découvrez les informations utiles pour pratiquer le tir à l’arc.",
+              "link_label": "Adhésions",
+              "link_url": "adhesions.html"
+            }
+          ]
+        },
+        {
+          "type": "homeinfo",
+          "heading": "Infos pratiques",
+          "body": "**Salle :** horaires à compléter.\n\n**Extérieur :** lieu et créneaux à confirmer.",
+          "label": "Voir les horaires",
+          "url": "horaires.html"
+        },
+        {
+          "type": "notice",
+          "body": "**Une question ?** Contactez le club depuis la page dédiée."
+        }
+      ]
+    },
+    {
+      "slug": "club.html",
+      "title": "Le club",
+      "lead": "Découvrez le club, son fonctionnement et les informations pratiques.",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Les dirigeants",
+              "text": "Présentation des membres du bureau et des responsables.",
+              "link_label": "Voir les dirigeants",
+              "link_url": "dirigeants.html"
+            },
+            {
+              "title": "Horaires et lieux",
+              "text": "Retrouvez les créneaux d'entraînement et les lieux de pratique.",
+              "link_label": "Consulter les horaires",
+              "link_url": "horaires.html"
+            },
+            {
+              "title": "Adhésions",
+              "text": "Informations pour découvrir le club et rejoindre les archers.",
+              "link_label": "Préparer son adhésion",
+              "link_url": "adhesions.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dirigeants.html",
+      "title": "Les dirigeants",
+      "lead": "Le bureau et les personnes qui font vivre le club.",
+      "sections": [
+        {
+          "type": "notice",
+          "body": "Les noms, fonctions et coordonnées sont à compléter par le club."
+        },
+        {
+          "type": "table",
+          "heading": "Le bureau",
+          "rows": [
+            {
+              "col1": "Présidence",
+              "col2": "À compléter"
+            },
+            {
+              "col1": "Secrétariat",
+              "col2": "À compléter"
+            },
+            {
+              "col1": "Trésorerie",
+              "col2": "À compléter"
+            },
+            {
+              "col1": "Responsables sportifs",
+              "col2": "À compléter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "horaires.html",
+      "title": "Horaires et lieux",
+      "lead": "Les créneaux d'entraînement et les lieux de pratique du club.",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "En salle",
+              "text": "Lieu : à compléter.\n\nJours et horaires : à compléter."
+            },
+            {
+              "title": "En extérieur",
+              "text": "Lieu : Stade des Beaumes (à confirmer).\n\nJours et horaires : à compléter."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "À savoir",
+          "body": "Les horaires peuvent évoluer selon la saison et les disponibilités des installations. Contactez le club pour confirmation."
+        }
+      ]
+    },
+    {
+      "slug": "adhesions.html",
+      "title": "Adhésions",
+      "lead": "Envie de découvrir le tir à l'arc ou de rejoindre le club ?",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Découvrir",
+              "text": "Les modalités d'essai et d'accueil des nouveaux archers seront précisées ici."
+            },
+            {
+              "title": "Documents",
+              "text": "Les documents nécessaires à l'inscription seront mis à disposition par le club."
+            },
+            {
+              "title": "Tarifs",
+              "text": "Les tarifs de la saison seront ajoutés après validation par le bureau."
+            }
+          ]
+        },
+        {
+          "type": "notice",
+          "body": "Pour connaître les modalités actuelles, prenez contact avec le club."
+        },
+        {
+          "type": "button",
+          "label": "Contacter le club",
+          "url": "contact.html"
+        }
+      ]
+    },
+    {
+      "slug": "concours.html",
+      "title": "Concours",
+      "lead": "Toutes les informations sur les compétitions organisées par les Archers de Châteaurenard.",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Mandats",
+              "text": "Retrouvez les mandats et informations des concours.",
+              "link_label": "Voir les mandats",
+              "link_url": "mandats.html"
+            },
+            {
+              "title": "Départs",
+              "text": "Consultez les départs et les informations pratiques.",
+              "link_label": "Voir les départs",
+              "link_url": "departs.html"
+            },
+            {
+              "title": "Inscriptions",
+              "text": "Préinscrivez-vous aux concours organisés par le club. Paiement sur place.",
+              "link_label": "S'inscrire",
+              "link_url": "inscriptions.html"
+            },
+            {
+              "title": "Résultats",
+              "text": "Retrouvez les résultats des compétitions.",
+              "link_label": "Voir les résultats",
+              "link_url": "resultats.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "galerie.html",
+      "title": "Galerie photos",
+      "lead": "Retrouvez les photos des entraînements et des événements du club.",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Concours en salle",
+              "text": "Voir les photos des concours et événements en salle.",
+              "link_label": "Voir les photos",
+              "link_url": "photos-salle.html"
+            },
+            {
+              "title": "Extérieur",
+              "text": "Entraînements et événements en extérieur.",
+              "link_label": "Voir les photos",
+              "link_url": "photos-exterieur.html"
+            }
+          ]
+        },
+        {
+          "type": "notice",
+          "body": "De nouvelles photos seront publiées au fil des événements du club."
+        }
+      ]
+    },
+    {
+      "slug": "photos-salle.html",
+      "title": "Photos — concours en salle",
+      "lead": "Souvenirs des concours et événements en salle.",
+      "sections": [
+        {
+          "type": "gallery",
+          "heading": "Galerie de photos en salle"
+        }
+      ]
+    },
+    {
+      "slug": "photos-exterieur.html",
+      "title": "Photos — extérieur",
+      "lead": "Entraînements et événements en extérieur.",
+      "sections": [
+        {
+          "type": "gallery",
+          "heading": "Galerie de photos en extérieur"
+        }
+      ]
+    },
+    {
+      "slug": "contact.html",
+      "title": "Contact",
+      "lead": "Pour toute question sur le club, les entraînements ou les concours, contactez les responsables.",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Nous contacter",
+              "text": "Adresse e-mail : à compléter.\n\nTéléphone : à compléter."
+            },
+            {
+              "title": "Nous trouver",
+              "text": "Adresse du lieu d'entraînement : à compléter."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Mentions légales et RGPD",
+          "body": "Responsable de publication : à compléter par le club. Hébergement : GitHub Pages. Les informations personnelles collectées via le formulaire d'inscription aux concours sont utilisées uniquement pour gérer les inscriptions, sous réserve de la configuration et de la politique de conservation définies par le club.",
+          "anchor": "mentions-legales"
+        }
+      ]
+    },
+    {
+      "slug": "mandats.html",
+      "title": "Mandats",
+      "lead": "Mandats des concours organisés par le club.",
+      "mode": "intro"
+    },
+    {
+      "slug": "departs.html",
+      "title": "Départs",
+      "lead": "Informations et listes de départ des concours.",
+      "mode": "intro"
+    },
+    {
+      "slug": "resultats.html",
+      "title": "Résultats",
+      "lead": "Résultats des concours et compétitions.",
+      "mode": "intro"
+    },
+    {
+      "slug": "inscriptions.html",
+      "title": "Inscriptions aux concours",
+      "lead": "Préinscription aux concours organisés par les Archers de Châteaurenard. Le paiement s'effectue sur place.",
+      "mode": "intro"
+    }
+  ]
+}
