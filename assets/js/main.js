@@ -1,49 +1,36 @@
-/* Navigation et petits comportements du site */
-
+/* Navigation commune à toutes les pages du site */
 document.addEventListener("DOMContentLoaded", () => {
-  // Année automatique dans le pied de page.
   const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  const toggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#main-navigation");
 
-  // Ouverture et fermeture du menu mobile.
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector("nav");
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Fermer le menu" : "Ouvrir le menu"
-      );
+  if (toggle && navigation) {
+    toggle.addEventListener("click", () => {
+      const open = navigation.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
     });
   }
 
-  // Sur téléphone, les sous-menus s'ouvrent au toucher.
   document.querySelectorAll(".has-dropdown > a").forEach((link) => {
     link.addEventListener("click", (event) => {
-      if (window.matchMedia("(max-width: 850px)").matches) {
-        event.preventDefault();
-
+      if (window.matchMedia("(max-width: 900px)").matches) {
         const parent = link.parentElement;
-        const isOpen = parent.classList.toggle("open");
-
-        link.setAttribute("aria-expanded", String(isOpen));
+        const open = parent.classList.toggle("open");
+        link.setAttribute("aria-expanded", String(open));
+        // Le premier toucher ouvre le sous-menu ; le lien parent reste accessible ensuite.
+        if (!link.dataset.visited || !open) {
+          event.preventDefault();
+          link.dataset.visited = open ? "yes" : "";
+        }
       }
     });
   });
 
-  // Met en évidence la page actuellement visitée.
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-  document.querySelectorAll("nav a").forEach((link) => {
-    if (link.getAttribute("href") === currentPage) {
-      link.classList.add("active");
-    }
+  document.querySelectorAll("#main-navigation a").forEach((link) => {
+    if (link.getAttribute("href") === currentPage) link.classList.add("active");
   });
 });
