@@ -1,6 +1,13 @@
 {
   "pages": [
     {
+      "slug": "index.html",
+      "mode": "home",
+      "title": "Les Archers de Châteaurenard",
+      "lead": "Tir à l’arc loisir et compétition : retrouvez la vie du club, les concours, les résultats et les photos.",
+      "eyebrow": "Club de tir à l’arc"
+    },
+    {
       "slug": "club.html",
       "title": "Le club",
       "lead": "Découvrez le club, son fonctionnement et les informations pratiques.",
