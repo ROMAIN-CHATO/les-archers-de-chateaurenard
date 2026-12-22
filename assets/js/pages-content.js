@@ -8,11 +8,29 @@
   };
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const markdown=(value)=>{
-    const p=el("div");
-    String(value||"").split(/\n\s*\n/).forEach(chunk=>{
-      const para=el("p"); para.textContent=chunk.trim(); if(para.textContent)p.appendChild(para);
+    const box=el("div");
+    const escapeHtml=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const inline=s=>escapeHtml(s)
+      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(_,alt,url)=>{const src=asset(url);return '<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(alt)+'" loading="lazy" style="max-width:100%;height:auto;border-radius:10px">';})
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>{const safe=/^(https?:|mailto:|\/|[a-z0-9._-]+\.html)/i.test(url)?url:"#";return '<a href="'+escapeHtml(safe)+'">'+label+'</a>';})
+      .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g,"<em>$1</em>");
+    let inList=false;
+    String(value||"").split("\n").forEach(line=>{
+      const trimmed=line.trim();
+      if(!trimmed){if(inList){box.insertAdjacentHTML("beforeend","</ul>");inList=false;}return;}
+      if(/^[-*] /.test(trimmed)){
+        if(!inList){box.insertAdjacentHTML("beforeend","<ul>");inList=true;}
+        box.insertAdjacentHTML("beforeend","<li>"+inline(trimmed.slice(2))+"</li>");
+      }else{
+        if(inList){box.insertAdjacentHTML("beforeend","</ul>");inList=false;}
+        const heading=trimmed.match(/^(#{1,3})\s+(.+)$/);
+        const tag=heading?"h"+Math.min(3,Number(heading[1].length)+1):"p";
+        box.insertAdjacentHTML("beforeend","<"+tag+">"+inline(heading?heading[2]:trimmed)+"</"+tag+">");
+      }
     });
-    return p;
+    if(inList)box.insertAdjacentHTML("beforeend","</ul>");
+    return box;
   };
   const link=(label,url)=>{const a=el("a","button",label||"En savoir plus");a.href=url||"#";return a;};
   function renderSection(main,s){
