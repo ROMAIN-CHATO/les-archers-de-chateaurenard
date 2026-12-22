@@ -5,7 +5,37 @@
       "mode": "home",
       "title": "Les Archers de Châteaurenard",
       "lead": "Tir à l’arc loisir et compétition : retrouvez la vie du club, les concours, les résultats et les photos.",
-      "eyebrow": "Club de tir à l’arc"
+      "eyebrow": "Club de tir à l’arc",
+      "sections": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "Concours",
+              "text": "Consultez les mandats et les informations sur les compétitions organisées par le club.",
+              "link_label": "Découvrir les concours",
+              "link_url": "concours.html"
+            },
+            {
+              "title": "Rejoindre le club",
+              "text": "Découvrez les informations utiles pour pratiquer le tir à l’arc.",
+              "link_label": "Adhésions",
+              "link_url": "adhesions.html"
+            }
+          ]
+        },
+        {
+          "type": "homeinfo",
+          "heading": "Infos pratiques",
+          "body": "**Salle :** horaires à compléter.\n\n**Extérieur :** lieu et créneaux à confirmer.",
+          "label": "Voir les horaires",
+          "url": "horaires.html"
+        },
+        {
+          "type": "notice",
+          "body": "**Une question ?** Contactez le club depuis la page dédiée."
+        }
+      ]
     },
     {
       "slug": "club.html",
