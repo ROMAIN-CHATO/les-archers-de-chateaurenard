@@ -1,20 +1,18 @@
-# Les Archers de Châteaurenard — Site GitHub Pages
+# Les Archers de Châteaurenard — site web
 
-Site statique du club (palette bleu marine / orange, mise en page portail).
+Site statique compatible GitHub Pages.
 
-## Structure des fichiers
-- `index.html` : accueil portail (dernières news, photos, horaires, derniers résultats)
-- `club.html` : dirigeants, horaires/lieux, adhésions
-- `concours.html` : mandats PDF, départs & inscriptions (Google Forms), résultats
-- `galerie.html` : galerie photos avec zoom lightbox
-- `contact.html` : coordonnées, dépôt photos bénévoles, mentions légales & RGPD
-- `assets/css/style.css` : styles du site
-- `assets/js/main.js` : année auto, lien actif, lightbox
-- `assets/img/` : images du site (`logo-club.png`, `hero-pas-de-tir.jpg`, `galerie-salle.jpg`, `galerie-exterieur.jpg`, `galerie-benevoles.jpg`)
-- `assets/docs/` : mandats et résultats PDF
+## Mise en ligne
+1. Décompresser l'archive.
+2. Envoyer tous les fichiers et dossiers à la racine du dépôt GitHub.
+3. Vérifier que GitHub Pages publie depuis la branche principale et le dossier `/ (root)`.
 
-## Mise en ligne sur GitHub Pages
-1. Décompressez cette archive sur votre ordinateur.
-2. Envoyez **le contenu** (pas le dossier parent) à la racine de votre dépôt sur la branche `main`.
-3. Ajoutez vos images dans `assets/img/` avec les noms exacts référencés dans le HTML.
-4. Dans **Settings → Pages**, vérifiez que la source est `main` / `/ (root)`.
+## À compléter par le club
+- Ajouter le logo sous `assets/img/logo-club.png` et les photos.
+- Compléter les coordonnées, horaires, tarifs, dirigeants et documents PDF.
+- Ajouter les concours dans `content/concours.json`.
+- Configurer le backend Apps Script avant d'annoncer le formulaire d'inscription comme opérationnel.
+- Configurer Pages CMS avec le fichier `.pages.yml` après publication du site.
+
+## Inscriptions
+Le formulaire est une interface statique. La réception réelle nécessite un Google Sheet privé et le déploiement du script `apps-script/Code.gs`. Renseigner ensuite `INSCRIPTIONS_ENDPOINT` dans `assets/js/inscriptions.js`.

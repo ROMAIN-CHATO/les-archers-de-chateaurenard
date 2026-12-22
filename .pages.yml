@@ -1,0 +1,48 @@
+
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: actualites
+    label: Actualités
+    type: file
+    path: content/actualites.json
+    format: json
+    fields:
+      - name: actualites
+        label: Articles
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: date
+            label: Date
+            type: date
+          - name: texte
+            label: Texte
+            type: rich-text
+          - name: image
+            label: Image
+            type: string
+  - name: concours
+    label: Concours
+    type: file
+    path: content/concours.json
+    format: json
+    fields:
+      - name: concours
+        label: Concours
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom du concours
+            type: string
+          - name: date
+            label: Date
+            type: date
+          - name: actif
+            label: Inscriptions ouvertes
+            type: boolean
