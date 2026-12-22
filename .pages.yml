@@ -224,3 +224,123 @@ content:
               - name: url
                 label: Lien
                 type: string
+
+  - name: pages
+    label: Pages du site
+    type: file
+    path: content/pages.json
+    format: json
+    fields:
+      - name: pages
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: slug
+            label: Fichier de la page
+            type: string
+            required: true
+          - name: title
+            label: Titre de la page
+            type: string
+          - name: lead
+            label: Texte d’introduction
+            type: text
+          - name: mode
+            label: Mode
+            type: string
+            description: "Laisser vide pour modifier toute la page ; utiliser intro pour ne modifier que le titre et l’introduction."
+          - name: sections
+            label: Sections de la page
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{type} — {heading}"
+            fields:
+              - name: type
+                label: Type de section (cards, text, notice, table, gallery, button)
+                type: string
+              - name: heading
+                label: Titre de section
+                type: string
+              - name: body
+                label: Texte
+                type: rich-text
+                options:
+                  media: images
+              - name: anchor
+                label: Ancre (facultatif)
+                type: string
+              - name: label
+                label: Texte du bouton
+                type: string
+              - name: url
+                label: Lien du bouton
+                type: string
+              - name: col1_label
+                label: Titre colonne 1
+                type: string
+              - name: col2_label
+                label: Titre colonne 2
+                type: string
+              - name: cards
+                label: Cartes
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Titre
+                    type: string
+                  - name: text
+                    label: Texte
+                    type: rich-text
+                    options:
+                      media: images
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: images
+                  - name: link_label
+                    label: Texte du lien
+                    type: string
+                  - name: link_url
+                    label: Adresse du lien
+                    type: string
+              - name: rows
+                label: Lignes du tableau
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{col1}"
+                fields:
+                  - name: col1
+                    label: Colonne 1
+                    type: string
+                  - name: col2
+                    label: Colonne 2
+                    type: string
+              - name: photos
+                label: Photos de la galerie
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{caption}"
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                    options:
+                      media: images
+                  - name: caption
+                    label: Légende
+                    type: string
