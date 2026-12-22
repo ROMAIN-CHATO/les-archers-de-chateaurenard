@@ -335,3 +335,15 @@ footer a { color: var(--orange-light); }
   .brand-mark, .brand img { width: 39px; height: 39px; flex-basis: 39px; }
   .foot { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Réglages du panneau privé */
+.container { width: min(var(--content-width, 1160px), 92%); }
+.head { min-height: var(--header-height, 82px); }
+.brand img.club-logo, .brand .brand-mark {
+  width: var(--brand-size, 52px);
+  height: var(--brand-size, 52px);
+  object-fit: contain;
+}
+nav a { font-size: var(--menu-size, 14px); }
+.card, .panel { border-radius: var(--card-radius, 12px); }
