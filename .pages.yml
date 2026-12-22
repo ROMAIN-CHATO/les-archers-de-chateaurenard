@@ -21,7 +21,10 @@ content:
       - name: actualites
         label: Articles
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titre}"
         fields:
           - name: titre
             label: Titre
