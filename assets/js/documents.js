@@ -2,16 +2,17 @@
 (() => {
   const pagePrefix = (() => {
     const path = window.location.pathname;
-    const marker = "/mandats.html";
     const known = ["/mandats.html", "/departs.html", "/resultats.html"];
     const suffix = known.find(s => path.endsWith(s));
-    return suffix ? path.slice(0, -suffix.length) : path.replace(/\\/$/, "");
+    return suffix ? path.slice(0, -suffix.length) : "";
   })();
 
   const publicUrl = (value) => {
     if (!value) return "";
-    if (/^https?:\\/\\//i.test(value)) return value;
-    return pagePrefix + "/" + String(value).replace(/^\\/+/, "");
+    const path = String(value);
+    if (path.indexOf("://") > 0) return path;
+    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+    return pagePrefix + "/" + cleanPath;
   };
 
   const formatDate = (value) => {
