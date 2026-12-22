@@ -1,4 +1,9 @@
 {
-  "actualites": [],
-  "evenements": []
+  "actualites": [
+    {
+      "titre": "JOYEUX NOÊL ",
+      "date": "2026-12-22",
+      "texte": "LES ARCHERS DE CHATEAURENARD VOUS SOUHAITE DE PASSER UN JOYEUX NOEL"
+    }
+  ]
 }
