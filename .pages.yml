@@ -190,3 +190,34 @@ content:
         type: image
         options:
           media: images
+
+  - name: navigation
+    label: Menus du site
+    type: file
+    path: content/navigation.json
+    format: json
+    fields:
+      - name: items
+        label: Rubriques du menu
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nom affiché
+            type: string
+            required: true
+          - name: url
+            label: Lien (ex. club.html)
+            type: string
+            required: true
+          - name: children
+            label: Sous-menus
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Nom affiché
+                type: string
+              - name: url
+                label: Lien
+                type: string
