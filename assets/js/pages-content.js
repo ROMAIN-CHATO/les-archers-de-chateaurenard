@@ -1,0 +1,72 @@
+/* Pages du club : contenus éditables depuis Pages CMS */
+(() => {
+  const base = location.pathname.endsWith("/") ? location.pathname.slice(0,-1) : location.pathname.slice(0,location.pathname.lastIndexOf("/"));
+  const asset = value => {
+    if (!value) return "";
+    const s=String(value);
+    return s.includes("://") ? s : base+"/"+s.replace(/^\//,"");
+  };
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const markdown=(value)=>{
+    const p=el("div");
+    String(value||"").split(/\n\s*\n/).forEach(chunk=>{
+      const para=el("p"); para.textContent=chunk.trim(); if(para.textContent)p.appendChild(para);
+    });
+    return p;
+  };
+  const link=(label,url)=>{const a=el("a","button",label||"En savoir plus");a.href=url||"#";return a;};
+  function renderSection(main,s){
+    if(s.type==="notice"){const n=el("div","notice");n.appendChild(markdown(s.body));main.appendChild(n);return;}
+    if(s.type==="text"){if(s.heading)main.appendChild(el("h2","",s.heading));main.appendChild(markdown(s.body));return;}
+    if(s.type==="button"){main.appendChild(link(s.label,s.url));return;}
+    if(s.type==="table"){
+      if(s.heading)main.appendChild(el("h2","",s.heading));
+      const wrap=el("div","table-wrap"),table=el("table"),thead=el("thead"),tr=el("tr");
+      [s.col1_label||"Fonction",s.col2_label||"Nom"].forEach(t=>tr.appendChild(el("th","",t)));
+      thead.appendChild(tr);table.appendChild(thead);const tbody=el("tbody");
+      (s.rows||[]).forEach(r=>{const row=el("tr");row.appendChild(el("td","",r.col1||""));row.appendChild(el("td","",r.col2||""));tbody.appendChild(row);});
+      table.appendChild(tbody);wrap.appendChild(table);main.appendChild(wrap);return;
+    }
+    if(s.type==="cards"){
+      const grid=el("div","grid");
+      (s.cards||[]).forEach(c=>{
+        const card=el("article","card");
+        if(c.image){const img=el("img");img.src=asset(c.image);img.alt=c.title||"Photo du club";img.loading="lazy";img.style.width="100%";img.style.borderRadius="10px";card.appendChild(img);}
+        if(c.title)card.appendChild(el("h3","",c.title));
+        if(c.text)card.appendChild(markdown(c.text));
+        if(c.link_label&&c.link_url)card.appendChild(link(c.link_label,c.link_url));
+        grid.appendChild(card);
+      });
+      main.appendChild(grid);return;
+    }
+    if(s.type==="gallery"){
+      if(s.heading)main.appendChild(el("h2","",s.heading));
+      const grid=el("div","grid");
+      (s.photos||[]).forEach(p=>{
+        const card=el("figure","card"),img=el("img");
+        img.src=asset(p.image);img.alt=p.caption||"Photo des Archers de Châteaurenard";img.loading="lazy";img.style.width="100%";img.style.height="auto";img.style.borderRadius="10px";card.appendChild(img);
+        if(p.caption)card.appendChild(el("figcaption","",p.caption));grid.appendChild(card);
+      });
+      if(!(s.photos||[]).length)grid.appendChild(el("div","placeholder","Ajoutez des photos depuis le CMS pour compléter cette galerie."));
+      main.appendChild(grid);
+    }
+  }
+  document.addEventListener("DOMContentLoaded",async()=>{
+    try{
+      const response=await fetch("content/pages.json",{cache:"no-store"});if(!response.ok)return;
+      const data=await response.json(),slug=location.pathname.split("/").pop()||"index.html";
+      const page=(data.pages||[]).find(p=>p.slug===slug);if(!page)return;
+      const main=document.querySelector("main");if(!main)return;
+      const h1=main.querySelector("h1");if(h1)h1.textContent=page.title||h1.textContent;
+      const lead=main.querySelector(".lead");if(lead)lead.textContent=page.lead||lead.textContent;
+      if(page.mode==="intro")return;
+      main.replaceChildren();
+      main.appendChild(el("h1","page-title",page.title||""));
+      if(page.lead)main.appendChild(el("p","lead",page.lead));
+      (page.sections||[]).forEach(s=>{
+        if(s.anchor){const heading=el("h2","",s.heading||"");heading.id=s.anchor;main.appendChild(heading);if(s.body)main.appendChild(markdown(s.body));}
+        else renderSection(main,s);
+      });
+    }catch(e){/* Le contenu HTML initial reste disponible en cas d'erreur de chargement. */}
+  });
+})();
