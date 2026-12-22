@@ -1,0 +1,11 @@
+{
+  "navy": "#1b1c1d",
+  "orange": "#f58216",
+  "bg": "#ffffff",
+  "brandSize": 68,
+  "menuSize": 17,
+  "contentWidth": 1250,
+  "headerHeight": 79,
+  "radius": 17,
+  "logo": "assets/img/logo-club.ico"
+}
