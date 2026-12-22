@@ -43,6 +43,24 @@ document.addEventListener("DOMContentLoaded", async () => {
       fragment.appendChild(li);
     });
     list.replaceChildren(fragment);
+
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    list.querySelectorAll("a").forEach(link => {
+      if (link.getAttribute("href") === currentPage) link.classList.add("active");
+    });
+    list.querySelectorAll(".has-dropdown > a").forEach(link => {
+      link.addEventListener("click", event => {
+        if (window.matchMedia("(max-width: 900px)").matches) {
+          const parent = link.parentElement;
+          const open = parent.classList.toggle("open");
+          link.setAttribute("aria-expanded", String(open));
+          if (!link.dataset.visited || !open) {
+            event.preventDefault();
+            link.dataset.visited = open ? "yes" : "";
+          }
+        }
+      });
+    });
   } catch (error) {
     // En cas d’indisponibilité du fichier, le menu HTML existant reste visible.
   }
