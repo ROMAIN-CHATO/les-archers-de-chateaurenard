@@ -286,7 +286,7 @@ content:
                 summary: "{type} — {heading}"
             fields:
               - name: type
-                label: Type de section (cards, text, notice, table, gallery, button)
+                label: Type de section (cards, text, notice, table, gallery, button, homeinfo)
                 type: string
               - name: heading
                 label: Titre de section
