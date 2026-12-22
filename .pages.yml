@@ -154,3 +154,39 @@ content:
             options:
               media: documents
               extensions: [pdf]
+
+  - name: theme
+    label: Apparence du site
+    type: file
+    path: content/theme-settings.json
+    format: json
+    fields:
+      - name: navy
+        label: Couleur principale
+        type: string
+      - name: orange
+        label: Couleur secondaire
+        type: string
+      - name: bg
+        label: Couleur de fond
+        type: string
+      - name: brandSize
+        label: Taille du nom du club
+        type: number
+      - name: menuSize
+        label: Taille du menu
+        type: number
+      - name: contentWidth
+        label: Largeur du contenu
+        type: number
+      - name: headerHeight
+        label: Hauteur de l’en-tête
+        type: number
+      - name: radius
+        label: Arrondi des cartes
+        type: number
+      - name: logo
+        label: Logo du club
+        type: image
+        options:
+          media: images
