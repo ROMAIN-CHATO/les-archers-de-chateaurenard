@@ -1,7 +1,16 @@
-
 media:
-  input: assets/img
-  output: /assets/img
+  - name: images
+    label: Photos
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+  - name: documents
+    label: Documents PDF
+    input: assets/docs
+    output: /assets/docs
+    categories: [document]
+    extensions: [pdf]
+
 content:
   - name: actualites
     label: Actualités
@@ -17,6 +26,7 @@ content:
           - name: titre
             label: Titre
             type: string
+            required: true
           - name: date
             label: Date
             type: date
@@ -24,8 +34,25 @@ content:
             label: Texte
             type: rich-text
           - name: image
-            label: Image
+            label: Photo
+            type: image
+            options:
+              media: images
+      - name: evenements
+        label: Événements
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
             type: string
+          - name: date
+            label: Date
+            type: date
+          - name: description
+            label: Description
+            type: text
+
   - name: concours
     label: Concours
     type: file
@@ -46,3 +73,84 @@ content:
           - name: actif
             label: Inscriptions ouvertes
             type: boolean
+
+  - name: mandats
+    label: Mandats PDF
+    type: file
+    path: content/mandats.json
+    format: json
+    fields:
+      - name: mandats
+        label: Mandats
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre du concours
+            type: string
+            required: true
+          - name: date
+            label: Date du concours
+            type: date
+          - name: lieu
+            label: Lieu
+            type: string
+          - name: description
+            label: Informations complémentaires
+            type: text
+          - name: fichier
+            label: Mandat PDF
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+
+  - name: departs
+    label: Listes de départ PDF
+    type: file
+    path: content/departs.json
+    format: json
+    fields:
+      - name: departs
+        label: Listes de départ
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Concours
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+          - name: fichier
+            label: Liste PDF
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+
+  - name: resultats
+    label: Résultats PDF
+    type: file
+    path: content/resultats.json
+    format: json
+    fields:
+      - name: resultats
+        label: Résultats
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Concours
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+          - name: fichier
+            label: Résultats PDF
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
