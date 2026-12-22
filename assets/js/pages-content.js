@@ -51,7 +51,7 @@
       main.appendChild(grid);
     }
   }
-  document.addEventListener("DOMContentLoaded",async()=>{
+  const init=async()=>{
     try{
       const response=await fetch("content/pages.json",{cache:"no-store"});if(!response.ok)return;
       const data=await response.json(),slug=location.pathname.split("/").pop()||"index.html";
@@ -69,5 +69,6 @@
         else renderSection(main,s);
       });
     }catch(e){/* Le contenu HTML initial reste disponible en cas d'erreur de chargement. */}
-  });
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
