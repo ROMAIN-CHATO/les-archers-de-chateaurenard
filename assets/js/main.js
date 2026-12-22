@@ -34,3 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (link.getAttribute("href") === currentPage) link.classList.add("active");
   });
 });
+
+/* Chargeur des contenus modifiables depuis Pages CMS */
+(() => {
+  if (document.querySelector('script[data-pages-content="loaded"]')) return;
+  const script = document.createElement("script");
+  script.src = "assets/js/pages-content.js";
+  script.dataset.pagesContent = "loaded";
+  document.head.appendChild(script);
+})();
