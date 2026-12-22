@@ -2,10 +2,10 @@
   "pages": [
     {
       "slug": "index.html",
-      "mode": "home",
       "title": "Les Archers de Châteaurenard",
-      "lead": "Tir à l’arc loisir et compétition : retrouvez la vie du club, les concours, les résultats et les photos.",
       "eyebrow": "Club de tir à l’arc",
+      "lead": "Tir à l’arc loisir et compétition : retrouvez la vie du club, les concours, les résultats et les photos.",
+      "mode": "home",
       "sections": [
         {
           "type": "cards",
@@ -102,7 +102,7 @@
     },
     {
       "slug": "horaires.html",
-      "title": "Horaires et lieux",
+      "title": "Horaires et lieux test",
       "lead": "Les créneaux d'entraînement et les lieux de pratique du club.",
       "sections": [
         {
@@ -229,8 +229,7 @@
       "sections": [
         {
           "type": "gallery",
-          "heading": "Galerie de photos en salle",
-          "photos": []
+          "heading": "Galerie de photos en salle"
         }
       ]
     },
@@ -241,8 +240,7 @@
       "sections": [
         {
           "type": "gallery",
-          "heading": "Galerie de photos en extérieur",
-          "photos": []
+          "heading": "Galerie de photos en extérieur"
         }
       ]
     },
@@ -267,8 +265,8 @@
         {
           "type": "text",
           "heading": "Mentions légales et RGPD",
-          "anchor": "mentions-legales",
-          "body": "Responsable de publication : à compléter par le club. Hébergement : GitHub Pages. Les informations personnelles collectées via le formulaire d'inscription aux concours sont utilisées uniquement pour gérer les inscriptions, sous réserve de la configuration et de la politique de conservation définies par le club."
+          "body": "Responsable de publication : à compléter par le club. Hébergement : GitHub Pages. Les informations personnelles collectées via le formulaire d'inscription aux concours sont utilisées uniquement pour gérer les inscriptions, sous réserve de la configuration et de la politique de conservation définies par le club.",
+          "anchor": "mentions-legales"
         }
       ]
     },
