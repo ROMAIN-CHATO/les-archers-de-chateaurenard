@@ -192,9 +192,21 @@ function render(data){
  if(!body.textContent)add(body,'p','Informations complémentaires à venir.')
  }
 }
-fetch('content/concours.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>root.textContent='Calendrier indisponible. Merci de réessayer plus tard.')
+const formulaireClub='https://script.google.com/macros/s/AKfycbwpA6xaXAkRFeiQ0nEzA6Za3iK864R6bkf2kXZwaByYonZoPDf9bPYlxXmy8n6I-FM/exec'
+const local=fetch('content/concours.json',{cache:'no-store'}).then(r=>r.json()).then(data=>data.concours).catch(()=>[])
+const direct=fetch(formulaireClub+'?agenda=1',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
+.then(r=>r.json()).then(data=>data.concours.map(c=>({...c,formulaire:formulaireClub+'?concours='+encodeURIComponent(c.id)}))).catch(()=>null)
+local.then(rows=>render({concours:rows}))
+Promise.all([local,direct]).then(([rows,live])=>{
+ if(!live){if(!rows.length)root.textContent='Calendrier indisponible. Merci de réessayer plus tard.';return}
+ const opened=[...root.querySelectorAll('details[open] .name strong')].map(n=>n.textContent)
+ const visible=rows.filter(c=>!live.some(x=>x.formulaire===c.formulaire))
+ render({concours:visible.concat(live)})
+ for(const box of root.querySelectorAll('details'))if(opened.includes(box.querySelector('.name strong').textContent))box.open=true
+})
 })()
 </script>
 </body>
 </html>
+
 
