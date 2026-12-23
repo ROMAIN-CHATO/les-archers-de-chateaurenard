@@ -30,7 +30,7 @@ function register(row=null){
  show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Départ 1 uniquement. Indique les besoins matériels dans Aménagement, sans données médicales.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'Championnat régional para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','Championnat régional para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
  const id='a'+i,l=q.label+(q.req?' *':''),v=row?.a[q.id]||''
  return '<div id="wrap'+i+'">'+(q.kind==='Multiple'?'<b>'+esc(l)+'</b>'+options(q).map((opt,j)=>tick(id+'_'+j,opt,v.split(' • ').includes(opt))).join(''):q.kind==='Liste'?select(id,l,v,['',...options(q)]):q.kind==='Paragraphe'?'<label>'+esc(l)+'<textarea id="'+id+'">'+esc(v)+'</textarea></label>':input(id,l,v,q.kind==='E-mail'?'email':'text'))+'</div>'
- }).join('')+'</section><section><h2>Départs</h2><p id="faceHelp" class="para"></p><div id="starts"></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer le test')+'</button></section></form>')
+ }).join('')+'</section><section><h2>Départs</h2><p id="faceHelp" class="para"></p><div id="starts"></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer l’inscription')+'</button></section></form>')
  if(e.t===0){
  const j=e.qs.findIndex(q=>q.id==='comment')
  if(j>=0)$('starts').after($('wrap'+j))
