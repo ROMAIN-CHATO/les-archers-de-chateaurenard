@@ -8,7 +8,13 @@
    Concours — Les Archers de Châteaurenard
   </title>
   <link href="assets/css/style.css" rel="stylesheet"/>
- </head>
+ <style>
+.meet{background:white;border:1px solid #dce3eb;box-shadow:0 5px 18px #0b234810;border-radius:14px;overflow:hidden;margin:18px 0;color:#0b2348}
+.meet summary{display:flex;align-items:center;gap:20px;cursor:pointer;padding:22px;list-style:none}
+.meet summary::-webkit-details-marker{display:none}.cal{display:grid;min-width:72px;text-align:center;background:#0b2348;color:white;border-radius:10px;border-top:5px solid #f58216;padding:8px;line-height:1.15;text-transform:uppercase;font-size:13px;font-weight:bold}.cal strong{font-size:30px}
+.name{display:grid;gap:5px;flex:1;overflow-wrap:anywhere;min-width:0}.name strong{font-size:1.35rem;line-height:1.2}.name small{font-weight:bold;color:#465974}.plus{font-size:26px;font-weight:bold}.meet[open] .plus{transform:rotate(45deg)}.more{border-top:1px solid #dce3eb;padding:20px}.more p{white-space:pre-line;overflow-wrap:anywhere}.more h3{margin:0}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status{background:#fff0dd;padding:10px 14px;border-radius:8px}#agenda{margin-bottom:26px}
+@media(max-width:550px){.meet summary{gap:10px;padding:14px}.cal{min-width:52px}.name strong{font-size:1.1rem}.more{padding:14px}}
+</style></head>
  <body>
   <header class="site-header">
    <div class="container head">
@@ -117,59 +123,11 @@
    </div>
   </header>
   <main class="container">
-   <h1 class="page-title">
-    Concours
-   </h1>
-   <p class="lead">
-    Toutes les informations sur les compétitions organisées par les Archers de Châteaurenard.
-   </p>
-   <div class="grid">
-    <article class="card">
-     <h3>
-      Mandats
-     </h3>
-     <p>
-      Retrouvez les mandats et informations des concours.
-     </p>
-     <a href="mandats.html">
-      Voir les mandats →
-     </a>
-    </article>
-    <article class="card">
-     <h3>
-      Départs
-     </h3>
-     <p>
-      Consultez les départs et les informations pratiques.
-     </p>
-     <a href="departs.html">
-      Voir les départs →
-     </a>
-    </article>
-    <article class="card">
-     <h3>
-      Inscriptions
-     </h3>
-     <p>
-      Préinscrivez-vous aux concours organisés par le club. Paiement sur place.
-     </p>
-     <a href="inscriptions.html">
-      S'inscrire →
-     </a>
-    </article>
-    <article class="card">
-     <h3>
-      Résultats
-     </h3>
-     <p>
-      Retrouvez les résultats des compétitions.
-     </p>
-     <a href="resultats.html">
-      Voir les résultats →
-     </a>
-    </article>
-   </div>
-  </main>
+<h1 class="page-title">Nos concours</h1>
+<p class="lead">Ouvre la fiche d’un concours pour consulter le mandat, les horaires et les modalités d’inscription.</p>
+<div id="agenda"><p role="status">Chargement des concours…</p></div>
+<p><a href="resultats.html">Consulter les résultats →</a></p>
+</main>
   <footer class="site-footer">
    <div class="container foot">
     <div class="footer-brand">
@@ -200,6 +158,43 @@
   <script src="assets/js/main.js">
   </script>
    <script src="assets/js/theme.js"></script>
-  <script src="assets/js/pages-content.js"></script>
+<script>
+(()=>{
+const root=document.querySelector('#agenda')
+function add(parent,tag,text,cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node}
+function url(raw,doc=false){
+ if(!raw)return ''
+ try{const u=new URL(raw,location.href);if(u.protocol!=='https:'||u.username||u.password||u.searchParams.has('admin')||/\/edit\/?$/.test(u.pathname))return ''
+ if(!doc&&!/^https:\/\//i.test(raw))return ''
+ return u.href}catch{return ''}
+}
+function link(box,label,href,kind){const a=add(box,'a',label,kind);a.href=href;a.rel='noopener noreferrer';return a}
+function dt(v){const d=new Date(String(v).slice(0,10)+'T12:00:00');return isNaN(d)?null:d}
+function render(data){
+ const rows=data.concours.filter(c=>c.visible===true&&c.nom).sort((a,b)=>String(a.date||'z').localeCompare(String(b.date||'z')))
+ root.replaceChildren()
+ if(!rows.length)add(root,'p','Aucun concours annoncé pour le moment.','card')
+ for(const c of rows){
+ const d=dt(c.date),end=dt(c.fin),box=add(root,'details','','meet'),head=add(box,'summary','')
+ const cal=add(head,'span','','cal')
+ add(cal,'strong',d?d.getDate():'–');add(cal,'span',d?d.toLocaleDateString('fr-FR',{month:'short'}):'')
+ const title=add(head,'span','','name')
+ const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})
+ add(title,'small',[c.discipline,d?fmt(d)+(end>d?' au '+fmt(end):''):'Date à préciser'].filter(Boolean).join(' · '))
+ add(title,'strong',c.nom);if(c.lieu)add(title,'span',c.lieu)
+ add(head,'span','+','plus')
+ const body=add(box,'div','','more')
+ for(const [name,value] of [['Horaires des départs',c.horaires],['Informations pratiques',c.infos]])if(value){add(body,'h3',name);add(body,'p',value)}
+ const actions=add(body,'div','','actions')
+ if(url(c.mandat,true))link(actions,'Consulter le mandat',url(c.mandat,true),'button secondary')
+ if(c.actif===true&&url(c.formulaire))link(actions,'S’inscrire au concours',url(c.formulaire),'button')
+ else if(c.attente!=='Masquer le bouton')add(actions,'b',c.attente==='Inscriptions fermées'?c.attente:'Inscriptions à venir','status')
+ if(!body.textContent)add(body,'p','Informations complémentaires à venir.')
+ }
+}
+fetch('content/concours.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>root.textContent='Calendrier indisponible. Merci de réessayer plus tard.')
+})()
+</script>
 </body>
 </html>
+

@@ -80,8 +80,44 @@ content:
             label: Date
             type: date
           - name: actif
-            label: Inscriptions ouvertes
+            label: Ouvrir le bouton d’inscription
             type: boolean
+            default: false
+          - name: visible
+            label: Afficher la fiche sur le site
+            type: boolean
+            default: false
+          - name: discipline
+            label: Type de concours
+            type: select
+            options:
+              values: ["Salle 18 m", "Spécial jeunes", "TAE", "DR"]
+          - name: fin
+            label: Dernier jour (facultatif)
+            type: date
+          - name: lieu
+            label: Lieu et adresse
+            type: string
+          - name: horaires
+            label: Horaires des départs sans noms des participants
+            type: text
+          - name: infos
+            label: Tarifs et renseignements pratiques
+            type: text
+          - name: mandat
+            label: Mandat public
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+          - name: formulaire
+            label: Adresse HTTPS du formulaire public de ce concours
+            type: string
+          - name: attente
+            label: Affichage quand le bouton est désactivé
+            type: select
+            options:
+              values: ["Inscriptions à venir", "Inscriptions fermées", "Masquer le bouton"]
 
   - name: mandats
     label: Mandats PDF
@@ -368,3 +404,4 @@ content:
                   - name: caption
                     label: Légende
                     type: string
+
