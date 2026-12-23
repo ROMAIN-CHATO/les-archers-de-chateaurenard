@@ -27,26 +27,105 @@ const matches=(q,p)=>q.scope==='Tous'||q.scope===p
 let editing=null
 function register(row=null){
  editing=row
- show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Inscription au départ 1 uniquement.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'Championnat régional para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','Championnat régional para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
+ show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Départ 1 uniquement. Indique les besoins matériels dans Aménagement, sans données médicales.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'Championnat régional para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','Championnat régional para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
  const id='a'+i,l=q.label+(q.req?' *':''),v=row?.a[q.id]||''
  return '<div id="wrap'+i+'">'+(q.kind==='Multiple'?'<b>'+esc(l)+'</b>'+options(q).map((opt,j)=>tick(id+'_'+j,opt,v.split(' • ').includes(opt))).join(''):q.kind==='Liste'?select(id,l,v,['',...options(q)]):q.kind==='Paragraphe'?'<label>'+esc(l)+'<textarea id="'+id+'">'+esc(v)+'</textarea></label>':input(id,l,v,q.kind==='E-mail'?'email':'text'))+'</div>'
- }).join('')+'</section><section><h2>Départs</h2><div id="starts"></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer le test')+'</button></section></form>')
+ }).join('')+'</section><section><h2>Départs</h2><p id="faceHelp" class="para"></p><div id="starts"></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer le test')+'</button></section></form>')
  if(e.t===0){
  const j=e.qs.findIndex(q=>q.id==='comment')
  if(j>=0)$('starts').after($('wrap'+j))
  }
- pathChange();$('reg').onsubmit=submitReg
+ pathChange();$('reg').addEventListener('change',()=>{formFace();pathChange()});$('reg').onsubmit=submitReg
 }
 const route=()=>e.para&&(e.t===0?$('path').checked:$('path').selectedIndex===1)?'Para':'Standard'
+function paraQuestions_(x){
+ if(x.t!==0)return x
+ const fields=[['paradist','Distance de tir','10 m|15 m|18 m|À confirmer'],['paraface','Blason utilisé','40 cm|60 cm|80 cm|Trispot 40 cm|Trispot 60 cm|À confirmer']]
+ for(const [id,label,opts] of fields){
+ if(x.qs.some(q=>q.id===id))continue
+ const i=x.qs.findIndex(q=>q.id==='adapt')
+ x.qs.splice(i<0?x.qs.length:i,0,{id,label,opts,kind:'Liste',req:true,scope:'Para'})
+ }
+ return x
+}
+function distance_(r){
+ if(r.path!=='Para')return r.a.age==='U11'?'10 m':'18 m'
+ return ['10 m','15 m','18 m'].includes(r.a.paradist)?r.a.paradist:'À confirmer'
+}
+function review_(x,r){
+ return x.t===0&&r.path==='Para'&&(distance_(r)==='À confirmer'||face_(x,r)==='À vérifier'||!['10 m/60 cm','15 m/60 cm','15 m/80 cm','18 m/40 cm','18 m/60 cm','18 m/Trispot 40 cm'].includes(distance_(r)+'/'+face_(x,r)))
+}
+function capacity_(x,s,rows=x.rows){
+ const live=rows.filter(r=>r.slot===s.id&&['Validée','En attente'].includes(r.status))
+ const size=r=>r.path==='Para'&&r.spaces===2?2:1
+ let young=0,mid=0,other=0
+ for(const r of live){
+ if(x.t===0&&distance_(r)==='10 m')young+=size(r)
+ else if(x.t===0&&distance_(r)==='15 m')mid+=size(r)
+ else other+=size(r)
+ }
+ const targets=x.t===0?Math.max(s.reserve10||0,Math.ceil(young/s.m)):0
+ const midTargets=Math.ceil(mid/s.m),open15=midTargets*s.m-mid
+ const free=(s.n-targets-midTargets)*s.m-other-s.res
+ const open10=targets*s.m-young
+ return {midTargets,open15,possible15:open15+Math.max(0,Math.floor(free/s.m))*s.m,targets,young,other,free,open10,possible10:open10+Math.max(0,Math.floor(free/s.m))*s.m,extra:young+mid+other-live.length}
+}
+function defaults_(){
+ const cells={}
+ for(const age of ['U11','U13','U15','U18','U21','S1','S2','S3']){
+ const older=!['U11','U13'].includes(age)
+ cells[age]=[older?(age==='U15'?'Choix 60':'Choix 40'):'60',older?'Triple 40':'Non prévu',age==='U11'?'Non prévu':['U13','U15'].includes(age)?'60':'40']
+ }
+ return {version:'FFTA · Novembre 2026 · Saison 2027',cells}
+}
+function rule_(x,a){
+ const i=['Classique','Poulies','Arc nu'].indexOf(a.arc)
+ const cells=(x.rules||defaults_()).cells
+ return i>=0&&Object.prototype.hasOwnProperty.call(cells,a.age)?cells[a.age][i]:'Non prévu'
+}
+function face_(x,r){
+ if(x.t!==0)return r.a.face||'—'
+ if(r.manualFace)return r.manualFace
+ if(r.path==='Para')return ['40 cm','60 cm','80 cm','Trispot 40 cm','Trispot 60 cm'].includes(r.a.paraface)?r.a.paraface:'À vérifier'
+ const rule=rule_(x,r.a)
+ if(rule==='Non prévu'||(rule.startsWith('Choix')&&!['Oui','Non'].includes(r.a.tri)))return 'À vérifier'
+ const triple=rule.startsWith('Triple')||rule.startsWith('Choix')&&r.a.tri==='Oui'
+ if(!rule.startsWith('Choix')&&r.a.tri&&r.a.tri!==(triple?'Oui':'Non'))return 'À vérifier'
+ return (triple?'Trispot ':'')+rule.slice(-2)+' cm'
+}
+function formFace(){
+ if(e.t!==0||!e.rules)return true
+ const field=k=>$('a'+e.qs.findIndex(q=>q.id===k))
+ const tri=field('tri'),a={age:field('age')?.value,arc:field('arc')?.value}
+ const box=$('faceHelp')
+ if(route()==='Para'){box.textContent='Précise ta distance et ton blason, par exemple 18 m sur 60 cm. En cas de doute, choisis « À confirmer ». Ta demande restera alors sur liste d’attente, sans réservation.';return true}
+ const rule=rule_(e,a),choice=rule.startsWith('Choix')
+ if(tri){
+ tri.disabled=!choice
+ $('wrap'+e.qs.findIndex(q=>q.id==='tri')).hidden=!choice
+ if(!choice)tri.value=rule.startsWith('Triple')?'Oui':'Non'
+ else if(tri.dataset.rule!==rule)tri.value=''
+ tri.dataset.rule=rule
+ }
+ const available=rule!=='Non prévu'
+ box.textContent=!a.age||!a.arc?'Choisis ta catégorie et ton arme.':!available?'Combinaison non prévue. Contacte le club.':(a.age==='U11'?'10 m':'18 m')+' · '+(choice?'Blason simple ou trispot de ':rule.startsWith('Triple')?'Trispot de ':'Blason simple de ')+rule.slice(-2)+' cm'
+ return available
+}
 function pathChange(){
  const p=route()
  if($('paraHelp'))$('paraHelp').hidden=p!=='Para'
  const keep=new Set(Array.from(document.querySelectorAll('[name=depart]:checked'),x=>Number(x.value)))
  e.qs.forEach((q,i)=>{const box=$('wrap'+i);box.hidden=!matches(q,p);box.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=box.hidden)})
- $('starts').innerHTML=e.slots.map((s,i)=>(e.t===0?p!=='Para'||i===0:matches(s,p))?'<label class="line"><input type="'+(editing?'radio':'checkbox')+'" name="depart" value="'+i+'" '+(editing?.slot===s.id?'checked':left(e,s)<=0?'disabled':keep.has(i)||e.t===0&&p==='Para'?'checked':'')+'>D'+(i+1)+' · '+esc(s.label)+' · '+left(e,s)+' disponibles</label>':'').join('')
+ formFace()
+ const young=e.t===0&&$('a'+e.qs.findIndex(q=>q.id==='age'))?.value==='U11'
+ const paraFace=$('a'+e.qs.findIndex(q=>q.id==='paraface'))?.value
+ const dist=p==='Para'?$('a'+e.qs.findIndex(q=>q.id==='paradist'))?.value:young?'10 m':'18 m'
+ const places=s=>dist==='10 m'&&s.u11!=null?s.u11:dist==='15 m'&&s.mid!=null?s.mid:left(e,s)
+ $('starts').innerHTML=e.slots.map((s,i)=>(e.t===0?p!=='Para'||i===0:matches(s,p))?'<label class="line"><input type="'+(editing?'radio':'checkbox')+'" name="depart" value="'+i+'" '+(editing?.slot===s.id?'checked':left(e,s)<=0&&!e.rules?'disabled':keep.has(i)||e.t===0&&p==='Para'?'checked':'')+'>D'+(i+1)+' · '+esc(s.label)+' · '+(p==='Para'&&e.rules&&(!dist||dist==='À confirmer')?'Distance à confirmer':e.rules&&p==='Para'&&paraFace&&review_(e,{path:p,a:{paradist:dist,paraface:paraFace}})?'Liste d’attente · vérification du greffe':places(s)>0?places(s)+' disponibles':e.rules?'Liste d’attente uniquement':'Complet')+'</label>':'').join('')
 }
 function submitReg(ev){
  ev.preventDefault();const p=route(),a={}
+ if(!formFace())return msg('Vérifie la catégorie et le type d’arc.')
  if(!editing&&e.state!=='Ouvert')return
  for(const [i,q] of e.qs.entries()){
  if(!matches(q,p))continue
@@ -60,11 +139,12 @@ function submitReg(ev){
  if(!ids.length)return msg('Sélectionne un départ.')
  for(const i of ids){
  const s=e.slots[i]
- if((left(e,s)<=0&&editing?.slot!==s.id)||e.rows.some(r=>r!==editing&&r.slot===s.id&&active(r)&&r.a.lic===a.lic))return msg('D'+(i+1)+' complet ou licence déjà inscrite. Aucun ajout.')
+ if((!e.rules&&left(e,s)<=0&&editing?.slot!==s.id)||e.rows.some(r=>r!==editing&&r.slot===s.id&&active(r)&&r.a.lic===a.lic))return msg('D'+(i+1)+' complet ou licence déjà inscrite. Aucun ajout.')
  }
 document.body.inert=true
 
  api({action:'inscriptionClub',id:e.id,ids:ids.map(i=>e.slots[i].id),path:p,answers:a}).then(result=>{
+ if(Array.isArray(result.ok))return show('<article><h1>Test enregistré</h1>'+result.ok.map(v=>'<p>Départ '+esc(v.number)+' · '+(v.status==='Liste d’attente'?'Liste d’attente · aucune place réservée':'En attente de validation · place réservée')+'</p>').join('')+'<p>Aucun courriel envoyé.</p></article>')
  if(result.ok!==true)throw Error()
  show('<article><h1>Test enregistré</h1>En attente de validation du club. Aucun courriel envoyé.</article>')
  }).catch(()=>msg('Enregistrement non confirmé. Vérifie auprès du club avant de réessayer.')).finally(()=>document.body.inert=false)
