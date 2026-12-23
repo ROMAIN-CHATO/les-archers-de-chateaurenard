@@ -2,7 +2,8 @@
   "items": [
     {
       "label": "Accueil",
-      "url": "index.html"
+      "url": "index.html",
+      "children": []
     },
     {
       "label": "Le club",
@@ -60,7 +61,8 @@
     },
     {
       "label": "Contact",
-      "url": "contact.html"
+      "url": "contact.html",
+      "children": []
     }
   ]
 }
