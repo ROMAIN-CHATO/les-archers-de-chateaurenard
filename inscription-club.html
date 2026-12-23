@@ -1,0 +1,87 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les Archers de Châteaurenard · Concours</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17243a;font:16px/1.45 system-ui}header{background:#0b2348;color:white;padding:22px max(5%,calc(50% - 480px));display:flex;align-items:center;gap:14px}i{width:44px;height:44px;border-radius:50%;background:radial-gradient(#ffc555 19%,#ec6553 20% 39%,#5697bd 40% 59%,white 60%);flex:none}small{font-size:13px}header small{color:#ff9a2f;letter-spacing:1.6px}main{max-width:1000px;margin:auto;padding:16px}article,section,details{background:white;border:1px solid #dce3eb;border-radius:16px;padding:18px;margin:12px 0}article{border-top:5px solid #f58216}h1,h2,h3,p{margin:6px 0 14px}h1{font-size:clamp(24px,5vw,34px);line-height:1.15}h2{font-size:21px}p,small{color:#50627a}button,input,select,textarea{font:inherit;border:1px solid #bccdcc;border-radius:9px;padding:11px;width:100%;min-width:0;background:white;color:inherit}input,select,textarea{display:block;margin:4px 0 10px;font-weight:400}input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;margin:4px 8px 4px 0;accent-color:#0b2348}button,summary{font-weight:650;cursor:pointer}button{width:auto;margin:4px 3px 4px 0;font-size:15px}button:hover,button.on{background:#0b2348;color:white}.go{background:#0b2348;color:white;border-color:#0b2348}.danger{color:#a63e2e}button:disabled{opacity:.5;cursor:default}label{display:block;font-weight:600;margin:8px 0;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 14px}.tag,output{display:inline-block;background:#fff0de;color:#0b2348;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:650}.note{background:#fff0d4;color:#744909}.line{padding:12px 0;border-top:1px solid #dae3e1}nav{margin:12px 0}summary{padding:4px}body{overflow-wrap:anywhere}#notice:empty{display:none}#notice{position:sticky;bottom:10px;box-shadow:0 2px 12px #16324122}a{color:#0b2348}textarea{min-height:84px}details[open]>summary{margin-bottom:14px}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}section,article,details{padding:13px}button{padding:10px}}
+header{border-bottom:4px solid #f58216}article,section,details{box-shadow:0 5px 18px #0b234812;border-radius:12px}.go{background:#f58216;color:#0b2348;border-color:#f58216}.go:hover{background:#ff9a2f;color:#0b2348}h1,h2{color:#0b2348}.para{background:#f5f7fa;border-left:4px solid #f58216;padding:10px 12px;border-radius:8px}i{background:radial-gradient(#f58216 18%,white 20% 30%,#0b2348 32% 46%,white 48% 58%,#f58216 60%)}textarea{min-height:110px}
+.roster{background:#0b2348;color:white}.green{--tone:#126c40;--bg:#e3f6eb;--ink:white}.amber{--tone:#ffab38;--bg:#fff1d7;--ink:#392000}.red{--tone:#af2936;--bg:#ffe9eb;--ink:white}.gray{--tone:#556476;--ink:white}
+.archer{border-left:5px solid var(--tone);padding:14px}.identity{display:flex;align-items:center;gap:12px}.identity strong{font-size:18px}.badge{background:var(--tone);color:var(--ink);padding:6px 10px;border-radius:8px;font-size:13px;flex:none}.archer p{margin:8px 0}.decisions{display:flex;flex-wrap:wrap;gap:6px}.decisions button{background:var(--bg);color:#17243a;border:1px solid var(--tone);margin:0;padding:8px 6px;min-height:44px;font-size:14px}.decisions button[aria-pressed=true]{background:var(--tone);color:var(--ink)}.archer details{box-shadow:none;border:0;padding:0;margin:6px 0 0}.archer summary{font-size:14px;color:#50627a}#notice{pointer-events:none}
+</style>
+<header><i></i><div><small>CHÂTEAURENARD • TIR À L’ARC</small><br><strong>Essai des inscriptions</strong></div></header>
+<main><small id="store">Si rien ne s’affiche, télécharge le fichier et ouvre-le dans un navigateur.</small><div id="view"></div><output role="status" id="notice"></output></main>
+<script>const options=q=>q.opts.split('|').map(v=>v.trim()).filter(Boolean)
+const val=id=>$(id).value.trim()
+
+'use strict'
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),key='chateaurenard-editions-v3'
+const types=['Salle 18 m','Spécial jeunes','TAE','DR'],states=['Brouillon','À venir','Ouvert','Fermé','Sans bouton','Masqué','Archivé']
+const loc='Complexe sportif Pierre de Coubertin, 13160 Châteaurenard'
+let db=[],e,index;function msg(s){$("notice").textContent=s}
+const btn=(label,action,cl='')=>'<button type="button" class="'+cl+'" onclick="'+action+'">'+esc(label)+'</button>'
+const input=(id,label,v='',type='text',extra='')=>'<label>'+esc(label)+'<input id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>'
+const select=(id,label,v,options,extra='')=>'<label>'+esc(label)+'<select id="'+id+'" '+extra+'>'+options.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+const tick=(id,label,v)=>'<label><input id="'+id+'" type="checkbox" '+(v?'checked':'')+'>'+esc(label)+'</label>'
+const date=x=>x?x.split('-').reverse().join('/'):'Date à préciser',when=x=>date(x.start)+(x.end&&x.end!==x.start?' – '+date(x.end):'')
+const active=r=>['En attente','Validée'].includes(r.status),left=(x,s)=>s.n*s.m-s.res-x.rows.filter(r=>r.slot===s.id&&active(r)).length
+function show(html){$('view').innerHTML=html;msg('');window.scrollTo(0,0)}
+const matches=(q,p)=>q.scope==='Tous'||q.scope===p
+let editing=null
+function register(row=null){
+ editing=row
+ show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Inscription au départ 1 uniquement.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'Championnat régional para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','Championnat régional para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
+ const id='a'+i,l=q.label+(q.req?' *':''),v=row?.a[q.id]||''
+ return '<div id="wrap'+i+'">'+(q.kind==='Multiple'?'<b>'+esc(l)+'</b>'+options(q).map((opt,j)=>tick(id+'_'+j,opt,v.split(' • ').includes(opt))).join(''):q.kind==='Liste'?select(id,l,v,['',...options(q)]):q.kind==='Paragraphe'?'<label>'+esc(l)+'<textarea id="'+id+'">'+esc(v)+'</textarea></label>':input(id,l,v,q.kind==='E-mail'?'email':'text'))+'</div>'
+ }).join('')+'</section><section><h2>Départs</h2><div id="starts"></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer le test')+'</button></section></form>')
+ if(e.t===0){
+ const j=e.qs.findIndex(q=>q.id==='comment')
+ if(j>=0)$('starts').after($('wrap'+j))
+ }
+ pathChange();$('reg').onsubmit=submitReg
+}
+const route=()=>e.para&&(e.t===0?$('path').checked:$('path').selectedIndex===1)?'Para':'Standard'
+function pathChange(){
+ const p=route()
+ if($('paraHelp'))$('paraHelp').hidden=p!=='Para'
+ const keep=new Set(Array.from(document.querySelectorAll('[name=depart]:checked'),x=>Number(x.value)))
+ e.qs.forEach((q,i)=>{const box=$('wrap'+i);box.hidden=!matches(q,p);box.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=box.hidden)})
+ $('starts').innerHTML=e.slots.map((s,i)=>(e.t===0?p!=='Para'||i===0:matches(s,p))?'<label class="line"><input type="'+(editing?'radio':'checkbox')+'" name="depart" value="'+i+'" '+(editing?.slot===s.id?'checked':left(e,s)<=0?'disabled':keep.has(i)||e.t===0&&p==='Para'?'checked':'')+'>D'+(i+1)+' · '+esc(s.label)+' · '+left(e,s)+' disponibles</label>':'').join('')
+}
+function submitReg(ev){
+ ev.preventDefault();const p=route(),a={}
+ if(!editing&&e.state!=='Ouvert')return
+ for(const [i,q] of e.qs.entries()){
+ if(!matches(q,p))continue
+ const id='a'+i
+ a[q.id]=q.kind==='Multiple'?options(q).filter((_,j)=>$(id+'_'+j).checked).join(' • '):val(id)
+ if(q.req&&!a[q.id]){$('wrap'+i).scrollIntoView({block:'center'});return msg('À compléter · '+q.label)}
+ }
+ a.lic=a.lic.toUpperCase().replace(/\s/g,'')
+ const ids=Array.from(document.querySelectorAll('[name=depart]:checked'),x=>+x.value)
+ if(e.t===0&&p==='Para'&&ids.some(i=>i!==0))return msg('Départ 1 uniquement.')
+ if(!ids.length)return msg('Sélectionne un départ.')
+ for(const i of ids){
+ const s=e.slots[i]
+ if((left(e,s)<=0&&editing?.slot!==s.id)||e.rows.some(r=>r!==editing&&r.slot===s.id&&active(r)&&r.a.lic===a.lic))return msg('D'+(i+1)+' complet ou licence déjà inscrite. Aucun ajout.')
+ }
+document.body.inert=true
+
+ api({action:'inscriptionClub',id:e.id,ids:ids.map(i=>e.slots[i].id),path:p,answers:a}).then(result=>{
+ if(result.ok!==true)throw Error()
+ show('<article><h1>Test enregistré</h1>En attente de validation du club. Aucun courriel envoyé.</article>')
+ }).catch(()=>msg('Enregistrement non confirmé. Vérifie auprès du club avant de réessayer.')).finally(()=>document.body.inert=false)
+}
+async function api(payload){
+ const res=await fetch('https://script.google.com/macros/s/AKfycbwpA6xaXAkRFeiQ0nEzA6Za3iK864R6bkf2kXZwaByYonZoPDf9bPYlxXmy8n6I-FM/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(payload)})
+ const result=await res.json()
+ if(!res.ok||result.error)throw Error()
+ return result
+}
+$('store').textContent='TEST · Aucune donnée personnelle réelle'
+show('<section>Chargement du formulaire…</section>')
+const eventId=new URLSearchParams(location.search).get('concours')
+if(!eventId)show('<a href="concours.html">Voir les concours</a>')
+else api({action:'formulaireClub',id:eventId}).then(({fiche})=>{
+ e=fiche
+ if(!e||e.state!=='Ouvert')return show('<section><h1>'+(e?.state==='À venir'?'Inscriptions à venir':'Inscriptions fermées')+'</h1></section>')
+ register()
+}).catch(()=>show('<section>Formulaire indisponible. <button onclick="location.reload()">Réessayer</button></section>'))
+</script></html>
