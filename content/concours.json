@@ -1,3 +1,15 @@
 {
-  "concours": []
+  "concours": [
+    {
+      "nom": "TEST SALLLE 18 M",
+      "date": "2026-12-23",
+      "actif": false,
+      "visible": true,
+      "discipline": "Salle 18 m",
+      "fin": "2026-12-24",
+      "lieu": "COMPLEXE SPORTIF DE COUBERTIN ",
+      "mandat": "/assets/docs/mandat adulte NOVEMBRE 2025.pdf",
+      "attente": "Inscriptions à venir"
+    }
+  ]
 }
