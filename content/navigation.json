@@ -2,8 +2,7 @@
   "items": [
     {
       "label": "Accueil",
-      "url": "index.html",
-      "children": []
+      "url": "index.html"
     },
     {
       "label": "Le club",
@@ -36,18 +35,6 @@
           "url": "concours.html"
         },
         {
-          "label": "Mandats",
-          "url": "mandats.html"
-        },
-        {
-          "label": "Départs",
-          "url": "departs.html"
-        },
-        {
-          "label": "Inscriptions",
-          "url": "inscriptions.html"
-        },
-        {
           "label": "Résultats",
           "url": "resultats.html"
         }
@@ -73,8 +60,7 @@
     },
     {
       "label": "Contact",
-      "url": "contact.html",
-      "children": []
+      "url": "contact.html"
     }
   ]
 }
