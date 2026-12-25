@@ -193,7 +193,7 @@ function render(data){
  }
 }
 const formulaireClub='https://script.google.com/macros/s/AKfycbwpA6xaXAkRFeiQ0nEzA6Za3iK864R6bkf2kXZwaByYonZoPDf9bPYlxXmy8n6I-FM/exec'
-const local=fetch('content/concours.json',{cache:'no-store'}).then(r=>r.json()).then(data=>data.concours).catch(()=>[])
+const local=fetch('content/concours.json',{cache:'no-store'}).then(r=>r.json()).then(data=>Array.isArray(data?.concours)?data.concours:[]).catch(()=>[])
 const direct=fetch(formulaireClub+'?agenda=1',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
 .then(r=>r.json()).then(data=>data.concours.map(c=>({...c,formulaire:location.origin+'/inscription-club.html?concours='+encodeURIComponent(c.id)}))).catch(()=>null)
 local.then(rows=>render({concours:rows}))
@@ -208,6 +208,7 @@ Promise.all([local,direct]).then(([rows,live])=>{
 </script>
 </body>
 </html>
+
 
 
 
